@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-113912-428D-HannaA374568PowersOfFourParity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $A(x)=\\sum_{n\\ge 1}a(n)x^n$ be the unique formal power series in $\\mathbb{Z}[[x]]$ satisfying\n$$x=A(x-x^2)-\\bigl(A(x+x^2)\\bigr)^2.$$\nShow that for every positive integer $n$, the coefficient $a(n)$ is odd if and only if $n=4^k$ for some nonnegative integer $k$.",
+          "title": "Hanna’s powers-of-four parity conjecture for OEIS A374568",
+          "value": "The conjecture determines the parity of every coefficient from the index alone. The odd terms occur exactly at indices that are powers of four."
+        },
+        "zh": {
+          "statement": "设 $A(x)=\\sum_{n\\ge 1}a(n)x^n$ 是 $\\mathbb{Z}[[x]]$ 中满足下式的唯一形式幂级数。\n$$x=A(x-x^2)-\\bigl(A(x+x^2)\\bigr)^2.$$\n证明对每个正整数 $n$，系数 $a(n)$ 为奇数当且仅当存在非负整数 $k$ 使得 $n=4^k$。",
+          "title": "Hanna 的 OEIS A374568 奇偶性猜想",
+          "value": "这条猜想只凭下标就确定了所有项的奇偶性。奇数项的下标恰好是 4 的幂。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "OEIS A374568, sole COMMENTS item, “Conjecture: a(n) is odd iff n = 4^k for k >= 0.” The equation is in NAME and FORMULA (1). OFFSET starts at 1, and the opening line of FORMULA gives the expansion from degree 1.",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna posed the conjecture in OEIS A374568. TrureTuring proves both directions for every positive index in hanna_conjecture at commit 1161e97e2525bf5f234321685d4420c8c52f30a4. The companion declarations generating_equation and generating_unique identify the theorem’s series with the one defined in the OEIS entry.",
+        "revision": "c8217c1708af5b8fb8a891ba88b78869cbc18281",
+        "sha256": "48de95b0c39e4624adc3de785aa8f677bbdaea3be6b14b03a0b4d31d211e5f27"
+      },
+      "state": "preparing",
+      "target_digest": "5c8e4341e0be8855c72160ee63dcb0cb54da31a724feaf131390c8e69de6dcb2"
+    }
+  }
 }
