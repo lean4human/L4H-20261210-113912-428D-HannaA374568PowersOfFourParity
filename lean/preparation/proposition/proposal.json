@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The expansion starts at degree $1$, so $A(0)=0$.",
+      "id": "normalized-integer-series",
+      "lean_fragment": "def IsA374568Series (A : PowerSeries ℤ) : Prop :=\n  constantCoeff A = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$x=A(x-x^2)-\\bigl(A(x+x^2)\\bigr)^2.$$",
+      "id": "signed-substitution-equation",
+      "lean_fragment": "X = A.subst (X - X ^ 2 : PowerSeries ℤ) -\n      (A.subst (X + X ^ 2 : PowerSeries ℤ)) ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "be the unique formal power series in $\\mathbb{Z}[[x]]$ satisfying",
+      "id": "existence-and-uniqueness",
+      "lean_fragment": "∃ A : PowerSeries ℤ, IsA374568Series A ∧\n    (∀ B : PowerSeries ℤ, IsA374568Series B → B = A)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that for every positive integer $n$, the coefficient $a(n)$ is odd if and only if $n=4^k$ for some nonnegative integer $k$.",
+      "id": "positive-index-oddness-iff",
+      "lean_fragment": "∀ n : ℕ, 1 ≤ n →\n      (Odd (coeff n A) ↔ ∃ k : ℕ, n = 4 ^ k)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c8217c1708af5b8fb8a891ba88b78869cbc18281",
+  "reading": {
+    "en": {
+      "contribution": "The target identifies the unique normalized integer series and asks for the exact oddness criterion at every positive index, including index one.",
+      "credit": "Paul D. Hanna posed the conjecture in the COMMENTS of OEIS A374568, whose AUTHOR field dates the entry to August 14, 2024. TrureTuring supplies the later formal proof and the declarations identifying the series at commit 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+      "motivation": "Hanna's sequence is defined by a signed substitution equation for an integer generating series. Its first terms suggest that powers of four are exactly the indices of odd coefficients.",
+      "statement": "Let $A(x)=\\sum_{n\\ge 1}a(n)x^n$ be the unique formal power series in $\\mathbb{Z}[[x]]$ satisfying\n$$x=A(x-x^2)-\\bigl(A(x+x^2)\\bigr)^2.$$\nShow that for every positive integer $n$, the coefficient $a(n)$ is odd if and only if $n=4^k$ for some nonnegative integer $k$.",
+      "title": "Hanna’s powers-of-four parity conjecture for OEIS A374568"
+    },
+    "zh": {
+      "contribution": "冻结命题刻画唯一的零常数项整数形式幂级数，并要求对每个正整数下标证明奇性与四的幂双向等价，包含下标一。",
+      "credit": "Paul D. Hanna 在 OEIS A374568 的 COMMENTS 中提出猜想，条目署期为 2024 年 8 月 14 日。TrureTuring 在固定提交 1161e97e2525bf5f234321685d4420c8c52f30a4 提供后续形式化证明及刻画生成级数的声明。",
+      "motivation": "Hanna 用含有正负二次代入的生成函数方程定义整数数列。前几项提示，系数为奇数的下标恰好是四的幂。",
+      "statement": "设 $A(x)=\\sum_{n\\ge 1}a(n)x^n$ 是 $\\mathbb{Z}[[x]]$ 中满足下式的唯一形式幂级数。\n$$x=A(x-x^2)-\\bigl(A(x+x^2)\\bigr)^2.$$\n证明对每个正整数 $n$，系数 $a(n)$ 为奇数当且仅当存在非负整数 $k$ 使得 $n=4^k$。",
+      "title": "Hanna 的 OEIS A374568 奇偶性猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-113912-428D-HannaA374568PowersOfFourParity",
+  "review_scope": {
+    "boundary_cases": "The degree-zero term is fixed to zero and excluded from the parity quantifier. The exponent k = 0 gives n = 1, and the archived first coefficient is 1.",
+    "correspondence": {
+      "conclusion": "There exists exactly one series satisfying the normalized equation. For each positive index its coefficient is odd exactly when there exists a natural exponent giving that index as a power of four.",
+      "correspondence": "PowerSeries ℤ and constantCoeff encode the normalized integer series. The two subst terms with the outer square on the plus substitution encode FORMULA (1). The existential witness, uniqueness implication and final iff encode the complete frozen wording.",
+      "definitions": "The ordinary generating series is over the integers, with a(n) the degree-n coefficient. The sum starts at degree one and the two substitutions use x minus x squared and x plus x squared.",
+      "hypotheses": "The witness and all series compared for uniqueness have zero constant coefficient and satisfy the exact signed substitution identity. The parity clause takes each natural index at least one.",
+      "reviewer": "site-review-Xwftd5Kwo3esVppq8kA_daCGbmCOJno9W1Q19IysbUA",
+      "scope": "The target registers the single parity conjecture in COMMENTS with its defining equation and the existence and uniqueness implicit in the normalized series description. FORMULA (2) through (5) are listed identities, and CROSSREFS identifies other sequences.",
+      "source_statement": "OEIS A374568 COMMENTS gives oddness if and only if the index is a nonnegative power of four. NAME, OFFSET and FORMULA (1) identify the series and positive index range."
+    },
+    "dependencies": "The frozen proposition uses Mathlib integer power series, formal substitution, coefficient extraction and integer oddness. The later proof cites the pinned generating_equation, generating_unique and hanna_conjecture.",
+    "domains": "Both A and B range over PowerSeries ℤ. The index n ranges over ℕ with 1 ≤ n, and k ranges over all of ℕ including zero. Odd applies to the integer coefficient.",
+    "nonvacuity": "The target requires an actual series witness. The pinned generatingSeries satisfies the zero constant term and the exact equation by generating_equation, and the parity quantifier covers index one.",
+    "preparer": "site-publication-c8217c1708af5b8fb8a891ba88b78869cbc18281",
+    "reviewer": "site-review-Xwftd5Kwo3esVppq8kA_daCGbmCOJno9W1Q19IysbUA",
+    "source_sha256": "48de95b0c39e4624adc3de785aa8f677bbdaea3be6b14b03a0b4d31d211e5f27",
+    "target_digest": "5c8e4341e0be8855c72160ee63dcb0cb54da31a724feaf131390c8e69de6dcb2"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "OEIS A374568, sole COMMENTS item, “Conjecture: a(n) is odd iff n = 4^k for k >= 0.” The equation is in NAME and FORMULA (1). OFFSET starts at 1, and the opening line of FORMULA gives the expansion from degree 1.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna posed the conjecture in OEIS A374568. TrureTuring proves both directions for every positive index in hanna_conjecture at commit 1161e97e2525bf5f234321685d4420c8c52f30a4. The companion declarations generating_equation and generating_unique identify the theorem’s series with the one defined in the OEIS entry.",
+    "revision": "c8217c1708af5b8fb8a891ba88b78869cbc18281",
+    "sha256": "48de95b0c39e4624adc3de785aa8f677bbdaea3be6b14b03a0b4d31d211e5f27"
+  },
+  "source_digest": "48de95b0c39e4624adc3de785aa8f677bbdaea3be6b14b03a0b4d31d211e5f27",
+  "sources": {
+    "README.md": {
+      "sha256": "48de95b0c39e4624adc3de785aa8f677bbdaea3be6b14b03a0b4d31d211e5f27"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen PowerSeries\n\n/-- The defining identity of OEIS A374568 for series with zero coefficient in degree zero. -/\ndef IsA374568Series (A : PowerSeries ℤ) : Prop :=\n  constantCoeff A = 0 ∧\n    X = A.subst (X - X ^ 2 : PowerSeries ℤ) -\n      (A.subst (X + X ^ 2 : PowerSeries ℤ)) ^ 2\n\n/-- Hanna's odd-coefficient conjecture for positive indices. -/\ndef wishpool_target_prop : Prop :=\n  ∃ A : PowerSeries ℤ, IsA374568Series A ∧\n    (∀ B : PowerSeries ℤ, IsA374568Series B → B = A) ∧\n    ∀ n : ℕ, 1 ≤ n →\n      (Odd (coeff n A) ↔ ∃ k : ℕ, n = 4 ^ k)\n",
+    "state": "preparing",
+    "target_digest": "5c8e4341e0be8855c72160ee63dcb0cb54da31a724feaf131390c8e69de6dcb2"
+  },
+  "target_id": "proposition"
+}
