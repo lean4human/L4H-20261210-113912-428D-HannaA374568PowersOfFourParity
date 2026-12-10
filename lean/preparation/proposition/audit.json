@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The zero-degree coefficient is prescribed rather than included in the parity conjecture. The first indexed coefficient is at degree one.",
+      "clause": "normalized-integer-series",
+      "conclusion": "The predicate explicitly includes constantCoeff A = 0, capturing the absence of a constant term and retaining the integer coefficient ring.",
+      "definitions": "PowerSeries ℤ means ordinary formal power series with integer coefficients. At degree zero the coefficient is constantCoeff A.",
+      "dependencies": "This clause uses the Mathlib PowerSeries and constantCoeff operations and the degree-one start recorded in the OEIS expansion.",
+      "hypotheses": "The expansion in OEIS FORMULA starts at degree one, which fixes the coefficient of x to the power zero to zero in the normalized series.",
+      "nonvacuity": "The normalized class is inhabited by the upstream generatingSeries, whose zero constant coefficient is the first conjunct of generating_equation.",
+      "quantifiers": "The predicate is defined for an arbitrary integer series A and is used for both the series witness and every comparison series.",
+      "scope_and_credit": "The normalization comes from A374568 FORMULA, line 241, in Paul D. Hanna's OEIS entry. The accompanying formal existence witness is credited to TrureTuring.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At degree zero both sides have zero constant coefficient for a normalized series. No condition at degree one is assumed in this identity.",
+      "clause": "signed-substitution-equation",
+      "conclusion": "X equals the minus-argument substitution minus the square of the plus-argument substitution. The signs, left-hand side and scope of the outer square match.",
+      "definitions": "The indeterminate is X. The first subst composes A with X minus X squared, and the second composes A with X plus X squared before squaring the whole result.",
+      "dependencies": "The statement uses Mathlib formal substitution in PowerSeries ℤ and the ring operations of subtraction, addition and integer-series squaring.",
+      "hypotheses": "Both inner series have zero constant term, so these are ordinary formal substitutions. The outer series is required separately to have zero constant term.",
+      "nonvacuity": "The pinned generating_equation supplies the exact identity for generatingSeries together with the required zero constant term.",
+      "quantifiers": "For each series tested by IsA374568Series the equation is an equality of complete formal series, hence covers every degree simultaneously.",
+      "scope_and_credit": "The identity is Hanna's defining equation in NAME and FORMULA (1), source lines 131 and 243. The subsequent proof of the equation for the witness comes from TrureTuring.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The uniqueness claim is restricted to series with zero constant term and includes all coefficients of every such solution of the equation.",
+      "clause": "existence-and-uniqueness",
+      "conclusion": "The two conjuncts supply existence and uniqueness for the specific normalized series described by the frozen README and used in the final parity clause.",
+      "definitions": "IsA374568Series is the conjunction of zero constant term and the signed substitution identity, so equality B = A identifies the full series.",
+      "dependencies": "The fixed generating_equation supplies the normalized witness, and generating_unique identifies every other series meeting its two hypotheses with it.",
+      "hypotheses": "The comparison B is governed by exactly the witness predicate. The target has no extra hypothesis on the coefficient at degree one.",
+      "nonvacuity": "The existential conjunct requires a series satisfying the equation rather than making parity conditional on an unproved existence premise.",
+      "quantifiers": "One integer series A is existentially quantified. Each integer series B satisfying the same defining predicate must equal that witness.",
+      "scope_and_credit": "The frozen README makes the uniqueness of the series used by Hanna explicit. TrureTuring provides the formal existence and uniqueness declarations at lines 160 through 172.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The power with exponent zero is one and lies in the stated domain. Index zero is outside the conjecture's scope and is handled by normalization only.",
+      "clause": "positive-index-oddness-iff",
+      "conclusion": "The Lean iff proves oddness implies a power-of-four index and, conversely, every such positive power-of-four index has an odd coefficient.",
+      "definitions": "The expression coeff n A is the integer a(n) of the normalized series. Odd is integer oddness and the right-hand equality is in natural numbers.",
+      "dependencies": "The pinned hanna_conjecture states the same iff for each n satisfying 1 ≤ n, and its a is definitionally coeff n of generatingSeries.",
+      "hypotheses": "The index must be positive and its coefficient comes from the same normalized witness A that satisfies the equation and uniqueness clause.",
+      "nonvacuity": "Index one meets the positivity premise and is a power of four via exponent zero. The OEIS EXAMPLE lists its coefficient as one.",
+      "quantifiers": "The target is universal in n : ℕ subject to 1 ≤ n. The right side existentially quantifies k : ℕ, so nonnegative exponents are admitted.",
+      "scope_and_credit": "Paul D. Hanna is the proposer of the only COMMENTS conjecture in A374568, source line 200. The corresponding later general Lean theorem is credited to TrureTuring.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d07ebb692afefd0ebf1763584cdc14751f856c21f3ac2aaf71cabbb71a1ad227",
+  "repository": "lean4human/L4H-20261210-113912-428D-HannaA374568PowersOfFourParity",
+  "reviewer_operation": "site-review-Xwftd5Kwo3esVppq8kA_daCGbmCOJno9W1Q19IysbUA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The archived A374568 entry contains a single conjecture in COMMENTS, line 200. NAME, OFFSET and FORMULA lines 241 to 243 fix the series and index range. Frozen README lines 5 to 7 and 15 preserve the signed identity, degree-one start, normalized uniqueness and the complete positive-index biconditional. FORMULA (2) through (5) and EXAMPLE report identities or expansions. CROSSREFS lists separate OEIS entries. The four audited clauses capture each proof obligation in Target.lean lines 6 through 16.",
+  "source_digest": "48de95b0c39e4624adc3de785aa8f677bbdaea3be6b14b03a0b4d31d211e5f27",
+  "target_id": "proposition"
+}

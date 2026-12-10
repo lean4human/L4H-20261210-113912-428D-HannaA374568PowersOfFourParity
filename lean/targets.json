@@ -24,6 +24,30 @@
           "value": "这条猜想只凭下标就确定了所有项的奇偶性。奇数项的下标恰好是 4 的幂。"
         }
       },
+      "review": {
+        "boundary_cases": "The degree-zero term is fixed to zero and excluded from the parity quantifier. The exponent k = 0 gives n = 1, and the archived first coefficient is 1.",
+        "correspondence": {
+          "conclusion": "There exists exactly one series satisfying the normalized equation. For each positive index its coefficient is odd exactly when there exists a natural exponent giving that index as a power of four.",
+          "correspondence": "PowerSeries ℤ and constantCoeff encode the normalized integer series. The two subst terms with the outer square on the plus substitution encode FORMULA (1). The existential witness, uniqueness implication and final iff encode the complete frozen wording.",
+          "definitions": "The ordinary generating series is over the integers, with a(n) the degree-n coefficient. The sum starts at degree one and the two substitutions use x minus x squared and x plus x squared.",
+          "hypotheses": "The witness and all series compared for uniqueness have zero constant coefficient and satisfy the exact signed substitution identity. The parity clause takes each natural index at least one.",
+          "reviewer": "site-review-Xwftd5Kwo3esVppq8kA_daCGbmCOJno9W1Q19IysbUA",
+          "scope": "The target registers the single parity conjecture in COMMENTS with its defining equation and the existence and uniqueness implicit in the normalized series description. FORMULA (2) through (5) are listed identities, and CROSSREFS identifies other sequences.",
+          "source_statement": "OEIS A374568 COMMENTS gives oddness if and only if the index is a nonnegative power of four. NAME, OFFSET and FORMULA (1) identify the series and positive index range."
+        },
+        "dependencies": "The frozen proposition uses Mathlib integer power series, formal substitution, coefficient extraction and integer oddness. The later proof cites the pinned generating_equation, generating_unique and hanna_conjecture.",
+        "domains": "Both A and B range over PowerSeries ℤ. The index n ranges over ℕ with 1 ≤ n, and k ranges over all of ℕ including zero. Odd applies to the integer coefficient.",
+        "evidence": {
+          "audit_sha256": "dceda76d3c46fba4eb13ef1c388e6a7db81b50589925dfc6cf16893aff11dac7",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d07ebb692afefd0ebf1763584cdc14751f856c21f3ac2aaf71cabbb71a1ad227"
+        },
+        "nonvacuity": "The target requires an actual series witness. The pinned generatingSeries satisfies the zero constant term and the exact equation by generating_equation, and the parity quantifier covers index one.",
+        "preparer": "site-publication-c8217c1708af5b8fb8a891ba88b78869cbc18281",
+        "reviewer": "site-review-Xwftd5Kwo3esVppq8kA_daCGbmCOJno9W1Q19IysbUA",
+        "source_sha256": "48de95b0c39e4624adc3de785aa8f677bbdaea3be6b14b03a0b4d31d211e5f27",
+        "target_digest": "5c8e4341e0be8855c72160ee63dcb0cb54da31a724feaf131390c8e69de6dcb2"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "c8217c1708af5b8fb8a891ba88b78869cbc18281",
         "sha256": "48de95b0c39e4624adc3de785aa8f677bbdaea3be6b14b03a0b4d31d211e5f27"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "5c8e4341e0be8855c72160ee63dcb0cb54da31a724feaf131390c8e69de6dcb2"
     }
   }
